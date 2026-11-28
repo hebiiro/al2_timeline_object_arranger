@@ -19,16 +19,11 @@ namespace apn::timeline_object_arranger
 			auto shift_time = str_to_time(hive.time.elements[hive.time.c_index.c_relative_space].sec);
 			MY_TRACE_REAL(shift_time);
 
-			// 基準位置(時間)を取得します。
-			auto base_time_end = get_base_time_end(bound.time_end);
-			MY_TRACE_REAL(base_time_end);
-
 			// レイヤーを走査します。
 			for (auto& pair : layers)
 			{
 				// レイヤーを取得します。
 				auto& layer = pair.second;
-				MY_TRACE_INT(layer->layer_set);
 
 				// 移動幅です。
 				auto amplitude = 0;

@@ -32,9 +32,6 @@ namespace apn::timeline_object_arranger
 				// 移動幅です。
 				auto amplitude = 0;
 
-				// 追加の移動幅です。
-				auto add = 0.0;
-
 				// ノードを走査します。
 				for (auto& node : layer->nodes)
 				{
@@ -42,21 +39,17 @@ namespace apn::timeline_object_arranger
 					if (is_selected(node))
 					{
 						MY_TRACE_INT(amplitude);
-						MY_TRACE_REAL(add);
 
 						// 位置をずらします。
 						auto range = node->before.time_end - node->before.time_start;
-						node->after.time_start = base_time_start + shift_time * amplitude + add;
-						node->after.time_end = base_time_start + shift_time * amplitude + add + range;
+						node->after.time_start = base_time_start + shift_time * amplitude;
+						node->after.time_end = base_time_start + shift_time * amplitude + range;
 
 						MY_TRACE_REAL(node->after.time_start);
 						MY_TRACE_REAL(node->after.time_end);
 
 						// 移動幅を増やします。
 						amplitude++;
-
-						// 追加の移動幅を増やします。
-						add += to_time_start(range);
 					}
 				}
 			}
