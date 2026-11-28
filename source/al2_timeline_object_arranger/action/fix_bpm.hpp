@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスはBPMずれを修正します。
@@ -12,7 +12,7 @@ namespace apn::timeline_object_arranger
 		//
 		int32_t fix_frame(int32_t frame)
 		{
-			auto right_frame = frame_per_time;
+			auto right_frame = frame_per_sec;
 			auto wrong_frame = ceil(right_frame);
 
 			return (int32_t)ceil(frame * right_frame / wrong_frame);
@@ -45,11 +45,11 @@ namespace apn::timeline_object_arranger
 				auto frame_end = object_layer_frame.end;
 #else
 				// オブジェクトの位置を取得します。
-				auto frame_begin = time_to_frame(node->before.time_start);
-				auto frame_end = time_to_frame(node->before.time_end);
+				auto frame_begin = sec_to_frame(node->before.sec_start);
+				auto frame_end = sec_to_frame(node->before.sec_end);
 #endif
 				// カーソルフレームを使用する場合は
-				if (hive.flag_use_current_frame)
+				if (hive.flag_use_cursor_frame)
 				{
 					// カーソルフレームのズレ幅を加算します。
 					frame_begin += diff_current_frame;
@@ -57,8 +57,8 @@ namespace apn::timeline_object_arranger
 				}
 
 				// オブジェクトの位置を修正します。
-				node->after.time_start = frame_to_time(fix_frame(frame_begin));
-				node->after.time_end = frame_to_time(fix_frame(frame_end + 1) - 1);
+				node->after.sec_start = frame_to_sec(fix_frame(frame_begin));
+				node->after.sec_end = frame_to_sec(fix_frame(frame_end + 1) - 1);
 			}
 
 			return __super::execute();

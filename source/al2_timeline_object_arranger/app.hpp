@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスはアプリケーションです。

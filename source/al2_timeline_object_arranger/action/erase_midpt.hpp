@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは現在位置の近くにある中間点を削除します。

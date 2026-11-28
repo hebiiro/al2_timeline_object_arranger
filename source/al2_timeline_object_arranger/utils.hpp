@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは各種計算を実行します。
@@ -19,7 +19,7 @@ namespace apn::timeline_object_arranger
 		EDIT_INFO edit_info = {};
 		int fps = {};
 		double bpm = {};
-		double frame_per_time = {};
+		double frame_per_sec = {};
 
 		//
 		// コンストラクタです。
@@ -42,10 +42,10 @@ namespace apn::timeline_object_arranger
 
 			// 1区間当たりのフレーム数を取得します。
 			if (bpm != 0)
-				frame_per_time = fps / (bpm / 60.0);
+				frame_per_sec = fps / (bpm / 60.0);
 			else
-				frame_per_time = 0;
-			MY_TRACE_REAL(frame_per_time);
+				frame_per_sec = 0;
+			MY_TRACE_REAL(frame_per_sec);
 		}
 
 		//
@@ -55,7 +55,7 @@ namespace apn::timeline_object_arranger
 		{
 			return (int)(x + k_epsilon);
 		}
-
+/*
 		//
 		// 指定された文字列を時間に変換して返します。
 		//
@@ -85,84 +85,84 @@ namespace apn::timeline_object_arranger
 		}
 
 		//
-		// 指定された時間を文字列に変換して返します。
-		//
-		inline static std::wstring time_to_str(double time)
-		{
-			return my::format(L"{/02d}:{/02d}:{/05.2f}",
-				to_int(time) / 60 / 60, // 時
-				to_int(time) / 60 % 60, // 分
-				std::fmod(time, 60)); // 秒
-		}
-
-		//
-		// 指定された時間を文字列に変換して返します。
-		//
-		inline static std::wstring time_to_str(double time_start, double time_end)
-		{
-			return my::format(L"{/}-{/}", time_to_str(time_start), time_to_str(time_end));
-		}
-
-		//
-		// フレームを時間に変換して返します。
-		//
-		double frame_to_time(int frame) const
-		{
-			return (double)frame / fps;
-		}
-
-		//
-		// 時間をフレームに変換して返します。
-		//
-		int time_to_frame(double time) const
-		{
-			return to_int(time * fps);
-		}
-
-		//
 		// BPMを時間に変換して返します。
 		//
 		double bpm_to_time(int bpm) const
 		{
 			return 60.0 * bpm / this->bpm;
 		}
+*/
+		//
+		// 指定された時間(秒)を文字列に変換して返します。
+		//
+		inline static std::wstring sec_to_string(double sec)
+		{
+			return my::format(L"{/02d}:{/02d}:{/05.2f}",
+				to_int(sec) / 60 / 60, // 時
+				to_int(sec) / 60 % 60, // 分
+				std::fmod(sec, 60)); // 秒
+		}
+
+		//
+		// 指定された時間(秒)を文字列に変換して返します。
+		//
+		inline static std::wstring sec_to_string(double sec_start, double sec_end)
+		{
+			return my::format(L"{/}-{/}", sec_to_string(sec_start), sec_to_string(sec_end));
+		}
+
+		//
+		// フレームを時間(秒)に変換して返します。
+		//
+		double frame_to_sec(int frame) const
+		{
+			return (double)frame / fps;
+		}
+
+		//
+		// 時間(秒)をフレームに変換して返します。
+		//
+		int sec_to_frame(double sec) const
+		{
+			return to_int(sec * fps);
+		}
 
 		//
 		// 時間を開始位置(時間)に変換して返します。
 		//
-		double to_time_start(double time) const
+		double to_sec_start(double sec) const
 		{
-			return time + frame_to_time(1);
+			return sec + frame_to_sec(1);
 		}
 
 		//
 		// 時間を終了位置(時間)に変換して返します。
 		//
-		double to_time_end(double time) const
+		double to_sec_end(double sec) const
 		{
-			return time - frame_to_time(1);
+			return sec - frame_to_sec(1);
 		}
 
 		//
 		// 基準開始位置(時間)を返します。
 		//
-		double get_base_time_start(double time)
+		double get_base_sec_start(double sec)
 		{
-			if (hive.flag_use_current_frame)
-				return frame_to_time(edit_info.frame);
+			if (hive.flag_use_cursor_frame)
+				return frame_to_sec(edit_info.frame);
 			else
-				return time;
+				return sec;
 		}
 
 		//
 		// 基準終了位置(時間)を返します。
 		//
-		double get_base_time_end(double time)
+		double get_base_sec_end(double sec)
 		{
-			if (hive.flag_use_current_frame)
-				return frame_to_time(edit_info.frame - 1);
+			if (hive.flag_use_cursor_frame)
+				return frame_to_sec(edit_info.frame - 1);
 			else
-				return time;
+				return sec;
 		}
 	};
 }

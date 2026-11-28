@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスはコンフィグの入出力を担当します。
@@ -14,13 +14,12 @@ namespace apn::timeline_object_arranger
 		{
 			MY_TRACE_FUNC("");
 
-			read_bool(root, "flag_use_current_frame", hive.flag_use_current_frame);
-			read_int(root, "sub_time_mode", hive.time.mode);
-			read_string(root, "shift_time", hive.time.elements[hive.time.c_index.c_shift].sec);
-			read_string(root, "align_time", hive.time.elements[hive.time.c_index.c_align].sec);
-			read_string(root, "stretch_time", hive.time.elements[hive.time.c_index.c_stretch].sec);
-			read_string(root, "relative_space_time", hive.time.elements[hive.time.c_index.c_relative_space].sec);
-			read_string(root, "absolute_space_time", hive.time.elements[hive.time.c_index.c_absolute_space].sec);
+			read_bool(root, "flag_use_cursor_frame", hive.flag_use_cursor_frame);
+			read_real(root, "shift_time", hive.elements[hive.c_index.c_shift].sec);
+			read_real(root, "align_time", hive.elements[hive.c_index.c_align].sec);
+			read_real(root, "stretch_time", hive.elements[hive.c_index.c_stretch].sec);
+			read_real(root, "relative_space_time", hive.elements[hive.c_index.c_relative_space].sec);
+			read_real(root, "absolute_space_time", hive.elements[hive.c_index.c_absolute_space].sec);
 			read_int(root, "move_vert_layer", hive.move_vert_layer);
 
 			return __super::read_node(root);
@@ -33,13 +32,12 @@ namespace apn::timeline_object_arranger
 		{
 			MY_TRACE_FUNC("");
 
-			write_bool(root, "flag_use_current_frame", hive.flag_use_current_frame);
-			write_int(root, "sub_time_mode", hive.time.mode);
-			write_string(root, "shift_time", hive.time.elements[hive.time.c_index.c_shift].sec);
-			write_string(root, "align_time", hive.time.elements[hive.time.c_index.c_align].sec);
-			write_string(root, "stretch_time", hive.time.elements[hive.time.c_index.c_stretch].sec);
-			write_string(root, "relative_space_time", hive.time.elements[hive.time.c_index.c_relative_space].sec);
-			write_string(root, "absolute_space_time", hive.time.elements[hive.time.c_index.c_absolute_space].sec);
+			write_bool(root, "flag_use_cursor_frame", hive.flag_use_cursor_frame);
+			write_real(root, "shift_time", hive.elements[hive.c_index.c_shift].sec);
+			write_real(root, "align_time", hive.elements[hive.c_index.c_align].sec);
+			write_real(root, "stretch_time", hive.elements[hive.c_index.c_stretch].sec);
+			write_real(root, "relative_space_time", hive.elements[hive.c_index.c_relative_space].sec);
+			write_real(root, "absolute_space_time", hive.elements[hive.c_index.c_absolute_space].sec);
 			write_int(root, "move_vert_layer", hive.move_vert_layer);
 
 			return __super::write_node(root);

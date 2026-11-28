@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは指定された時間まで
@@ -16,12 +16,12 @@ namespace apn::timeline_object_arranger
 			MY_TRACE_FUNC("");
 
 			// 伸縮量(相対値)を取得します。
-			auto stretch_time = str_to_time(hive.time.elements[hive.time.c_index.c_stretch].sec);
-			MY_TRACE_REAL(stretch_time);
+			auto stretch_sec = hive.elements[hive.c_index.c_stretch].sec;
+			MY_TRACE_REAL(stretch_sec);
 
 			// 基準値(時間)を取得します。
-			auto base_time_end = get_base_time_end(bound.time_end);
-			MY_TRACE_REAL(base_time_end);
+			auto base_sec_end = get_base_sec_end(bound.sec_end);
+			MY_TRACE_REAL(base_sec_end);
 
 			// レイヤーを走査します。
 			for (auto& pair : layers)
@@ -31,8 +31,8 @@ namespace apn::timeline_object_arranger
 				MY_TRACE_INT(layer->layer_set);
 
 				// 終了位置です。この位置までノードを伸ばします。
-				auto time_end = base_time_end + stretch_time;
-				MY_TRACE_REAL(time_end);
+				auto sec_end = base_sec_end + stretch_sec;
+				MY_TRACE_REAL(sec_end);
 
 				// ノードを逆順に走査します。
 				for (auto& node : reverse_iteration(layer->nodes))
@@ -41,17 +41,17 @@ namespace apn::timeline_object_arranger
 					if (is_selected(node))
 					{
 						// 終了位置を変更しても範囲が不正にならない場合は
-						if (node->after.time_start < time_end)
+						if (node->after.sec_start < sec_end)
 						{
 							// 終了位置を伸ばします。
-							node->after.time_end = time_end;
-							MY_TRACE_REAL(node->after.time_end);
+							node->after.sec_end = sec_end;
+							MY_TRACE_REAL(node->after.sec_end);
 						}
 					}
 
 					// 終了位置を更新します。
-					time_end = std::min(time_end, to_time_end(node->before.time_start));
-					MY_TRACE_REAL(time_end);
+					sec_end = std::min(sec_end, to_sec_end(node->before.sec_start));
+					MY_TRACE_REAL(sec_end);
 				}
 			}
 

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	template <typename T>
 	struct reverse_iteration_helper_t
@@ -34,9 +34,9 @@ namespace apn::timeline_object_arranger
 			//
 			// このクラスは編集前後の値です。
 			//
-			struct object_layer_time_t {
+			struct object_layer_sec_t {
 				int layer_set;
-				double time_start, time_end;
+				double sec_start, sec_end;
 			} before, after;
 
 			//
@@ -52,8 +52,8 @@ namespace apn::timeline_object_arranger
 			{
 				// オブジェクトの編集前の位置を取得しておきます。
 				before.layer_set = object_layer_frame.layer;
-				before.time_start = action->frame_to_time(object_layer_frame.start);
-				before.time_end = action->frame_to_time(object_layer_frame.end);
+				before.sec_start = action->frame_to_sec(object_layer_frame.start);
+				before.sec_end = action->frame_to_sec(object_layer_frame.end);
 				after = before;
 			}
 		};
@@ -86,8 +86,8 @@ namespace apn::timeline_object_arranger
 		{
 			int top_layer = INT_MAX;
 			int bottom_layer = INT_MIN;
-			double time_start = DBL_MAX;
-			double time_end = DBL_MIN;
+			double sec_start = DBL_MAX;
+			double sec_end = DBL_MIN;
 
 			//
 			// 指定されたノードが含まれるように範囲を拡張します。
@@ -101,10 +101,10 @@ namespace apn::timeline_object_arranger
 				bottom_layer = std::max(bottom_layer, node->before.layer_set);
 
 				// 最小の開始位置を取得します。
-				time_start = std::min(time_start, node->before.time_start);
+				sec_start = std::min(sec_start, node->before.sec_start);
 
 				// 最大の終了位置を取得します。
-				time_end = std::max(time_end, node->before.time_end);
+				sec_end = std::max(sec_end, node->before.sec_end);
 			}
 		};
 
@@ -247,10 +247,10 @@ namespace apn::timeline_object_arranger
 				std::sort(std::begin(layer->nodes), std::end(layer->nodes),
 					[](const auto& x, const auto& y)
 				{
-					if (x->before.time_start == y->before.time_start)
-						return x->before.time_end < y->before.time_end;
+					if (x->before.sec_start == y->before.sec_start)
+						return x->before.sec_end < y->before.sec_end;
 					else
-						return x->before.time_start < y->before.time_start;
+						return x->before.sec_start < y->before.sec_start;
 				});
 			}
 		}
@@ -299,7 +299,7 @@ namespace apn::timeline_object_arranger
 			// 選択ノードを走査します。
 			for (const auto& mover : selection)
 			{
-				if (mover->after.time_start < 0)
+				if (mover->after.sec_start < 0)
 				{
 					error += my::format(
 						L"レイヤー{/}のオブジェクトの開始位置が不正な値になっています\n",
@@ -308,7 +308,7 @@ namespace apn::timeline_object_arranger
 					continue;
 				}
 
-				if (mover->after.time_end < 0)
+				if (mover->after.sec_end < 0)
 				{
 					error += my::format(
 						L"レイヤー{/}のオブジェクトの終了位置が不正な値になっています\n",
@@ -317,7 +317,7 @@ namespace apn::timeline_object_arranger
 					continue;
 				}
 
-				if (mover->after.time_start >= mover->after.time_end)
+				if (mover->after.sec_start >= mover->after.sec_end)
 				{
 					error += my::format(
 						L"レイヤー{/}のオブジェクトの長さが不正な値になっています\n",
@@ -341,11 +341,11 @@ namespace apn::timeline_object_arranger
 						if (node->after.layer_set != mover->after.layer_set) continue;
 
 						// ノードと選択ノードが重なっている場合は
-						if (node->after.time_start <= mover->after.time_end &&
-							node->after.time_end >= mover->after.time_start)
+						if (node->after.sec_start <= mover->after.sec_end &&
+							node->after.sec_end >= mover->after.sec_start)
 						{
 							error += my::format(L"レイヤー{/}で[{/}]のオブジェクトが交差しています\n",
-								mover->after.layer_set + 1, time_to_str(mover->after.time_start, mover->after.time_end));
+								mover->after.layer_set + 1, sec_to_string(mover->after.sec_start, mover->after.sec_end));
 						}
 					}
 				}
@@ -466,7 +466,7 @@ namespace apn::timeline_object_arranger
 				std::sort(sorted_selection.begin(), sorted_selection.end(), [](const auto& lhs, const auto& rhs)
 				{
 					if (lhs->after.layer_set == rhs->after.layer_set)
-						return lhs->after.time_start < rhs->after.time_start;
+						return lhs->after.sec_start < rhs->after.sec_start;
 					else
 						return lhs->after.layer_set < rhs->after.layer_set;
 				});
@@ -485,7 +485,7 @@ namespace apn::timeline_object_arranger
 
 						// 安全なレイヤーに移動します。
 						auto r0 = edit->move_object(mover->object_handle,
-							safe_layer, time_to_frame(mover->before.time_start));
+							safe_layer, sec_to_frame(mover->before.sec_start));
 						if (!r0) return FALSE;
 					}
 				}
@@ -496,10 +496,10 @@ namespace apn::timeline_object_arranger
 					// 編集前後のオブジェクトの長さを算出します。
 					struct object_layer_frame_t : OBJECT_LAYER_FRAME {
 						int range;
-						object_layer_frame_t(action_t* action, const node_t::object_layer_time_t& layer_time) {
-							layer = layer_time.layer_set;
-							start = action->time_to_frame(layer_time.time_start);
-							end = action->time_to_frame(layer_time.time_end);
+						object_layer_frame_t(action_t* action, const node_t::object_layer_sec_t& layer_sec) {
+							layer = layer_sec.layer_set;
+							start = action->sec_to_frame(layer_sec.sec_start);
+							end = action->sec_to_frame(layer_sec.sec_end);
 							range = end - start;
 						}
 					} before(this, mover->before), after(this, mover->after);

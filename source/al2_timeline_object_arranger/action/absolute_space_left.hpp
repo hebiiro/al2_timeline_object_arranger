@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは指定された間隔(絶対値)が空くように
@@ -16,12 +16,12 @@ namespace apn::timeline_object_arranger
 			MY_TRACE_FUNC("");
 
 			// ずらす量(時間)を取得します。
-			auto shift_time = str_to_time(hive.time.elements[hive.time.c_index.c_absolute_space].sec);
-			MY_TRACE_REAL(shift_time);
+			auto shift_sec = hive.elements[hive.c_index.c_absolute_space].sec;
+			MY_TRACE_REAL(shift_sec);
 
 			// 基準位置(時間)を取得します。
-			auto base_time_end = get_base_time_end(bound.time_end);
-			MY_TRACE_REAL(base_time_end);
+			auto base_sec_end = get_base_sec_end(bound.sec_end);
+			MY_TRACE_REAL(base_sec_end);
 
 			// レイヤーを走査します。
 			for (auto& pair : layers)
@@ -41,12 +41,12 @@ namespace apn::timeline_object_arranger
 						MY_TRACE_INT(amplitude);
 
 						// 位置をずらします。
-						auto range = node->before.time_end - node->before.time_start;
-						node->after.time_start = base_time_end - shift_time * amplitude - range;
-						node->after.time_end = base_time_end - shift_time * amplitude;
+						auto range = node->before.sec_end - node->before.sec_start;
+						node->after.sec_start = base_sec_end - shift_sec * amplitude - range;
+						node->after.sec_end = base_sec_end - shift_sec * amplitude;
 
-						MY_TRACE_REAL(node->after.time_start);
-						MY_TRACE_REAL(node->after.time_end);
+						MY_TRACE_REAL(node->after.sec_start);
+						MY_TRACE_REAL(node->after.sec_end);
 
 						// 移動幅を増やします。
 						amplitude++;

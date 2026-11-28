@@ -24,6 +24,6 @@
 #include "action/erase_midpt.hpp"
 #include "app.hpp"
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 }

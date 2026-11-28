@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは指定された時間まで
@@ -16,12 +16,12 @@ namespace apn::timeline_object_arranger
 			MY_TRACE_FUNC("");
 
 			// 移動値(時間)を取得します。
-			auto align_time = str_to_time(hive.time.elements[hive.time.c_index.c_align].sec);
-			MY_TRACE_REAL(align_time);
+			auto align_sec = hive.elements[hive.c_index.c_align].sec;
+			MY_TRACE_REAL(align_sec);
 
 			// 基準位置(時間)を取得します。
-			auto base_time_start = get_base_time_start(bound.time_start);
-			MY_TRACE_REAL(base_time_start);
+			auto base_sec_start = get_base_sec_start(bound.sec_start);
+			MY_TRACE_REAL(base_sec_start);
 
 			// レイヤーを走査します。
 			for (auto& pair : layers)
@@ -31,8 +31,8 @@ namespace apn::timeline_object_arranger
 				MY_TRACE_INT(layer->layer_set);
 
 				// 開始位置です。この位置までノードを詰めます。
-				auto time_start = base_time_start + align_time;
-				MY_TRACE_REAL(time_start);
+				auto sec_start = base_sec_start + align_sec;
+				MY_TRACE_REAL(sec_start);
 
 				// ノードを走査します。
 				for (auto& node : layer->nodes)
@@ -41,15 +41,15 @@ namespace apn::timeline_object_arranger
 					if (is_selected(node))
 					{
 						// 開始位置まで詰めます。
-						auto range = node->before.time_end - node->before.time_start;
-						node->after.time_start = time_start;
-						node->after.time_end = time_start + range;
-						MY_TRACE_REAL(node->after.time_start);
-						MY_TRACE_REAL(node->after.time_end);
+						auto range = node->before.sec_end - node->before.sec_start;
+						node->after.sec_start = sec_start;
+						node->after.sec_end = sec_start + range;
+						MY_TRACE_REAL(node->after.sec_start);
+						MY_TRACE_REAL(node->after.sec_end);
 
 						// 開始位置を更新します。
-						time_start = to_time_start(node->after.time_end);
-						MY_TRACE_REAL(time_start);
+						sec_start = to_sec_start(node->after.sec_end);
+						MY_TRACE_REAL(sec_start);
 					}
 				}
 			}

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスはタイムラインアイテムを下から順番にずらします。
@@ -15,8 +15,8 @@ namespace apn::timeline_object_arranger
 			MY_TRACE_FUNC("");
 
 			// ずらす量(時間)を取得します。
-			auto shift_time = str_to_time(hive.time.elements[hive.time.c_index.c_shift].sec);
-			MY_TRACE_REAL(shift_time);
+			auto shift_sec = hive.elements[hive.c_index.c_shift].sec;
+			MY_TRACE_REAL(shift_sec);
 
 			// 基準レイヤーを取得します。
 			auto base_layer = bound.bottom_layer;
@@ -31,8 +31,8 @@ namespace apn::timeline_object_arranger
 				MY_TRACE_INT(amplitude);
 
 				// 位置をずらします。
-				node->after.time_start = node->before.time_start + shift_time * amplitude;
-				node->after.time_end = node->before.time_end + shift_time * amplitude;
+				node->after.sec_start = node->before.sec_start + shift_sec * amplitude;
+				node->after.sec_end = node->before.sec_end + shift_sec * amplitude;
 			}
 
 			return __super::execute();

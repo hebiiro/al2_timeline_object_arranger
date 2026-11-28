@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-namespace apn::timeline_object_arranger
+namespace apn::arranger
 {
 	//
 	// このクラスは指定されたレイヤーまで
@@ -26,8 +26,8 @@ namespace apn::timeline_object_arranger
 
 			// 基準位置(時間)を取得します。
 			// この位置までノードを詰めます。
-			auto base_time_start = get_base_time_start(bound.time_start);
-			MY_TRACE_REAL(base_time_start);
+			auto base_sec_start = get_base_sec_start(bound.sec_start);
+			MY_TRACE_REAL(base_sec_start);
 
 			struct cell_t {
 				std::vector<std::shared_ptr<node_t>> nodes;
@@ -96,7 +96,7 @@ namespace apn::timeline_object_arranger
 			}
 
 			// 開始位置です。
-			auto time_start = base_time_start;
+			auto sec_start = base_sec_start;
 
 			// 列を走査します。
 			for (const auto& col : cols)
@@ -105,26 +105,26 @@ namespace apn::timeline_object_arranger
 				auto row_index = 0;
 
 				// 終了位置です。
-				auto time_end = to_time_end(time_start);
+				auto sec_end = to_sec_end(sec_start);
 
 				// セルを走査します。
 				for (const auto& cell : col.cells)
 				{
-					auto secondary_time_start = time_start;
+					auto secondary_sec_start = sec_start;
 
 					for (auto& node : cell.nodes)
 					{
 						// 開始位置にノードを移動します。
-						auto range = node->before.time_end - node->before.time_start;
+						auto range = node->before.sec_end - node->before.sec_start;
 						node->after.layer_set = base_layer - row_index;
-						node->after.time_start = secondary_time_start;
-						node->after.time_end = secondary_time_start + range;
-						MY_TRACE_REAL(node->after.time_start);
-						MY_TRACE_REAL(node->after.time_end);
+						node->after.sec_start = secondary_sec_start;
+						node->after.sec_end = secondary_sec_start + range;
+						MY_TRACE_REAL(node->after.sec_start);
+						MY_TRACE_REAL(node->after.sec_end);
 
 						// 開始位置と終了位置を更新します。
-						secondary_time_start = to_time_start(node->after.time_end);
-						time_end = std::max(time_end, node->after.time_end);
+						secondary_sec_start = to_sec_start(node->after.sec_end);
+						sec_end = std::max(sec_end, node->after.sec_end);
 					}
 
 					// 行のインデックスを増やします。
@@ -132,7 +132,7 @@ namespace apn::timeline_object_arranger
 				}
 
 				// この列の最大の終了位置を次の開始位置に設定します。
-				time_start = to_time_start(time_end);
+				sec_start = to_sec_start(sec_end);
 			}
 
 			return __super::execute();
