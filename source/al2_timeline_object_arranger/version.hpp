@@ -9,6 +9,6 @@ namespace apn::arranger
 		//
 		// コンストラクタです。
 		//
-		version_t() : version_base_t(L"整列", L"🐍整列🔖", L"r3") {}
+		version_t() : version_base_t(L"整列", L"🐍整列🔖", L"r4") {}
 	} version;
 }
