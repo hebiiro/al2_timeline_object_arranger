@@ -1,8 +1,19 @@
-﻿# 🐍AviUtl2 タイムラインオブジェクト整列プラグイン
+﻿# 🐍AviUtl2 整列プラグイン
 
 * aviutl2のタイムラインオブジェクトを整列させます。
 
-![スクリーンショット](images/r1.png)
+<p>
+<img src="images/r1.png" alt="スクリーンショット" width="45%">
+</p>
+
+## 📺ニコニコ動画
+
+<a href="https://www.nicovideo.jp/watch/sm47107750">
+<img src="images/r4_thumbnail.jpg" alt="ニコニコ動画" width="45%">
+</a>
+
+* 親登録用のニコニコ動画です。
+* 親登録は任意ですが、して頂けると作者の収入になるので、非常に助かります。
 
 ## 🚀インストール
 
